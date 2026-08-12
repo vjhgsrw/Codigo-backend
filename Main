@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        int numeroSorteado = 1;
+        int numero = -1;
+        double dinheiro =100;
+        double emprestimo=0;
+        double divida=0;
+        int honra=0;
+
+        while (numero != numeroSorteado) {
+            numeroSorteado = (int) (Math.random() * 11);
+            System.out.println("Seu dinheiro: " + dinheiro +"\n");
+            System.out.println("Digite um número de 0 a 10: ");
+            numero = scanner.nextInt();
+
+            if (numero == numeroSorteado && divida == 0) {
+                System.out.println("Acertou!\n");
+                dinheiro = dinheiro+1000;
+            } else if(numero != numeroSorteado && divida == 0) {
+                System.out.println("Errou! Tente novamente.\n");
+                dinheiro = dinheiro-10;
+            }
+            if (numero == numeroSorteado && divida < 0) {
+                System.out.println("Acertou!\n");
+                dinheiro = dinheiro+500;
+                divida= divida+500;
+            } else if(numero != numeroSorteado && divida < 0) {
+                System.out.println("Errou! Tente novamente.\n");
+                dinheiro = dinheiro-10;
+            }
+            
+            if(dinheiro==0){
+                System.out.println("Quer pegar dinheiro emprestado com o cassino?\n")
+                String resposta = scanner.nextLine();
+                if (resposta.toLowerCase().equals("sim") || resposta.toLowerCase().equals("s")){
+                    System.out.println("Quanto vc quer pegar emprestado?(Max:10000)\n");
+                    emprestimo = scanner.nextDouble();
+                    dinheiro = emprestimo;
+                    divida= emprestimo *-1;
+                    if(emprestimo>10000){
+                        System.out.println("Voce ultrapassou o valor maximo, espero que não se repita!\n");
+                        emprestimo=0;
+                        divida=0;
+                        dinheiro=0;
+                        System.out.println("Quanto vc quer pegar emprestado?(Max:10000)\n");
+                        emprestimo = scanner.nextDouble();
+                        dinheiro = emprestimo;
+                        divida= emprestimo *-1;
+                        if(emprestimo>10000){
+                            System.out.println("Voce foi expulso do cassino!!!\n");
+                            break;
+                        }
+                    }
+                    
+                }else{
+                    System.out.println("Voce saiu do cassino!!!\n");
+                    break;
+                }
+            }
+            if(dinheiro==0 && divida<0){
+                System.out.println("Um estranho se aproxima, voce quer ouvir o que ele tem a dizer?");
+                resposta = scanner.nextLine();
+                if (resposta.toLowerCase().equals("sim") || resposta.toLowerCase().equals("s")){
+                    honra = (int) (Math.random() * 101);
+                    System.out.println("Ele te propoem um metodo de escapar, voce vai acreditar nele?");
+                    resposta = scanner.nextLine();
+                    if (resposta.toLowerCase().equals("sim") || resposta.toLowerCase().equals("s")){
+                        if(honra==50){
+                            honra = (int) (Math.random() * 101);
+                        } else if(honra>50){
+                            //minigame pra escapar
+                        }else if(honra<50){
+                            //vc foi entregue para o chefe do cassino
+                        }
+                    }
+                }else{
+                    //decidir o que fazer
+                }
+            }
+        }
+
+        scanner.close();
+    }
+}
